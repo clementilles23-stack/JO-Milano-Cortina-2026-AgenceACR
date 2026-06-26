@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milan JO — Accueil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Slab:wght@700&display=swap%22 rel="stylesheet">
+<style>
+  :root{
+    --blue:#004ed8;
+    --blue-soft:rgba(0,78,216,.27);
+    --green:rgba(81,127,51,.86);
+    --card-blue:rgba(0,78,216,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:#e9edf3;
+    display:flex;
+    justify-content:center;
+    padding:24px 0;
+    min-height:100vh;
+  }
+ 
+  /* ---------- Phone frame ---------- */
+  .phone{
+    width:393px;
+    min-height:852px;
+    background:#fff;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 12px 40px rgba(0,0,0,.18);
+    border-radius:24px;
+    padding-bottom:80px;
+  }
+ 
+  /* ---------- Header ---------- */
+  .header{
+    position:relative;
+    height:161px;
+    border-radius:0 0 18px 18px;
+    overflow:hidden;
+    background:linear-gradient(180deg,#bcd0ef 0%,#cfe0f4 100%);
+  }
+  .header::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:url("https://www.figma.com/api/mcp/asset/8424ef9e-3590-4f70-a51a-9ade3e012952");
+    background-size:cover;
+    background-position:center;
+    mix-blend-mode:overlay;
+    opacity:.9;
+  }
+  .header::after{
+    content:"";
+    position:absolute;inset:0;
+    background:rgba(255,255,255,.30);
+  }
+  .header > *{position:relative;z-index:2;}
+  .header .logo{
+    position:absolute;
+    top:18px;right:14px;
+    width:70px;height:84px;
+    object-fit:contain;
+    filter:drop-shadow(0 -3px 11px rgba(0,78,216,.45));
+  }
+  .header h1{
+    position:absolute;
+    left:26px;top:74px;
+    font-family:'Roboto Slab',serif;
+    font-weight:700;
+    font-size:22px;
+    color:#10131a;
+  }
+  .header p{
+    position:absolute;
+    left:26px;top:108px;
+    font-weight:600;
+    font-size:14px;
+    color:#10131a;
+  }
+ 
+  /* ---------- Billets card ---------- */
+  .tickets{
+    margin:34px 21px 0;
+    height:122px;
+    border-radius:12px;
+    background:var(--green);
+    position:relative;
+    padding:16px 18px;
+    color:#fff;
+  }
+  .tickets .title{font-weight:700;font-size:14px;}
+  .tickets .sub{font-weight:500;font-size:12px;margin-top:6px;opacity:.95;}
+  .tickets .row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-top:14px;
+  }
+  .tickets .count{
+    width:62px;height:50px;
+    border-radius:12px;
+    background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.35);
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    line-height:1.1;
+  }
+  .tickets .count b{font-size:16px;font-weight:700;}
+  .tickets .count span{font-size:11px;font-weight:500;}
+  .tickets .cta{
+    flex:1;height:50px;
+    border-radius:12px;
+    background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.32);
+    color:#fff;
+    font-weight:700;font-size:13px;
+    letter-spacing:.3px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .tickets .cta:hover{background:rgba(255,255,255,.26);}
+ 
+  /* ---------- Section title ---------- */
+  .section-title{
+    margin:24px 25px 0;
+    font-weight:700;
+    font-size:14px;
+    color:#10131a;
+    letter-spacing:.3px;
+  }
+ 
+  /* ---------- Filter chips ---------- */
+  .chips{
+    display:flex;
+    gap:12px;
+    margin:14px 0 0 25px;
+    padding-right:25px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:0 0 auto;
+    height:28px;
+    padding:0 14px;
+    border-radius:15px;
+    background:var(--blue-soft);
+    font-weight:700;
+    font-size:12px;
+    color:#10131a;
+    display:flex;align-items:center;
+    white-space:nowrap;
+    cursor:pointer;
+  }
+ 
+  /* ---------- Activity cards ---------- */
+  .cards{
+    display:flex;
+    gap:15px;
+    margin:18px 0 0 25px;
+    padding-right:25px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .cards::-webkit-scrollbar{display:none;}
+  .card{
+    flex:0 0 auto;
+    width:239px;
+    height:330px;
+    border-radius:12px;
+    background:var(--card-blue);
+    padding:13px 12px;
+    position:relative;
+  }
+  .card .thumb{
+    width:215px;height:150px;
+    border-radius:12px;
+    object-fit:cover;
+    display:block;
+    border:1px solid var(--blue);
+  }
+  .card .name{
+    margin-top:10px;
+    font-weight:700;
+    font-size:14px;
+    color:#10131a;
+  }
+  .card .age{
+    margin-top:6px;
+    font-weight:500;
+    font-size:12px;
+    color:#10131a;
+  }
+  .card .desc{
+    margin-top:8px;
+    font-weight:500;
+    font-size:12px;
+    line-height:1.35;
+    color:#10131a;
+    width:215px;
+  }
+  .card .price{
+    position:absolute;
+    left:17px;bottom:14px;
+    font-weight:700;
+    font-size:12px;
+    color:#10131a;
+  }
+ 
+  /* ---------- Bottom nav ---------- */
+  .nav{
+    position:absolute;
+    left:0;bottom:0;
+    width:393px;
+    height:64px;
+    background:#cdd7e6;
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    padding-top:6px;
+  }
+  .nav a{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    text-decoration:none;
+    color:#10131a;
+    font-weight:700;
+    font-size:9px;
+  }
+  .nav a.active{color:var(--blue);}
+  .nav svg{width:24px;height:24px;}
+</style>
+</head>
+<body>
+<div class="phone">
+ 
+    <!-- Header -->
+<header class="header">
+<img class="logo" src="https://www.figma.com/api/mcp/asset/e1b300a9-4eda-4fe0-a301-82d824ae6363" alt="Logo Milan JO">
+<h1>Bonjour Giulia !</h1>
+<p>Prête pour votre en journée en famille ?</p>
+</header>
+ 
+    <!-- Billets du jour -->
+<section class="tickets">
+<div class="title">MES BILLETS DU JOUR</div>
+<div class="sub">10:00 - Ski alpin</div>
+<div class="row">
+<div class="count"><b>4</b><span>billets</span></div>
+<button class="cta">VOIR TOUS MES BILLETS</button>
+</div>
+</section>
+ 
+    <!-- Activités -->
+<h2 class="section-title">ACTIVITÉS SPÉCIALES EN FAMILLE</h2>
+ 
+    <!-- Filtres -->
+<div class="chips">
+<span class="chip">Moins de 6 ans</span>
+<span class="chip">6 - 12 ans</span>
+<span class="chip">Ados</span>
+<span class="chip">Jeunes adultes 18 - 25 ans</span>
+<span class="chip">Seniors 60 ans et plus</span>
+</div>
+ 
+    <!-- Cartes activités -->
+<div class="cards">
+<article class="card">
+<img class="thumb" src="https://www.figma.com/api/mcp/asset/3c0e3dff-6b12-47f0-8f7f-48400d45d97c" alt="Le village des mascottes">
+<div class="name">Le village des mascottes</div>
+<div class="age">Age moins de 6 ans</div>
+<div class="desc">Pars à la rencontre de mascottes attachantes à travers des jeux, des défis et des moments de découverte</div>
+<div class="price">Gratuit</div>
+</article>
+ 
+      <article class="card">
+<img class="thumb" src="https://www.figma.com/api/mcp/asset/3fe7b02d-97f1-437d-9c0c-fc078521720e" alt="Défi de tir à l'arc">
+<div class="name">Défi de tir à l'arc</div>
+<div class="age">Adultes</div>
+<div class="desc">Affronte d'autres participants dans un esprit de compétition amical</div>
+<div class="price">Payant</div>
+</article>
+ 
+      <article class="card">
+<img class="thumb" src="https://www.figma.com/api/mcp/asset/86924930-72f6-4a9c-b62e-b0ea7f282131" alt="Jeux coopératifs">
+<div class="name">Jeux coopératifs</div>
+<div class="age">Tous âges</div>
+<div class="desc">Collabore avec les autres pour atteindre un objectif commun</div>
+<div class="price">Gratuit</div>
+</article>
+</div>
+ 
+    <!-- Barre de navigation -->
+<nav class="nav">
+<a href="#" class="active">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+        Accueil
+</a>
+<a href="#">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4Z"/><path d="M13 6v12" stroke-dasharray="2 2"/></svg>
+        Billet
+</a>
+<a href="#">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5-6 2v12l6-2 6 2 6-2V5l-6 2-6-2Z"/><path d="M9 5v12"/><path d="M15 7v12"/></svg>
+        Carte
+</a>
+<a href="#">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 3v3M16 3v3"/></svg>
+        Calendrier
+</a>
+<a href="#">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>
+        Compte
+</a>
+</nav>
+ 
+  </div>
+</body>
+</html>
